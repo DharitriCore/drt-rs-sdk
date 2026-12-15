@@ -1,0 +1,18 @@
+[package]
+name = "numbat-wasm-modules"
+version = "0.29.2"
+edition = "2018"
+
+authors = ["contact@dharitri.org"]
+license = "GPL-3.0-only"
+readme = "README.md"
+repository = "https://github.com/DharitriCore/numbat-wasm-rs"
+homepage = "https://www.dharitri.org/"
+documentation = "https://docs.dharitri.org/"
+description = "Numbat WebAssembly standard smart contract modules"
+keywords = ["numbat", "wasm", "webassembly", "blockchain", "contract"]
+categories = ["no-std", "wasm", "cryptography::cryptocurrencies"]
+
+[dependencies.numbat-wasm]
+version = "0.29.2"
+path = "../numbat-wasm"
