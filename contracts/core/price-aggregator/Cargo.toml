@@ -1,0 +1,32 @@
+[package]
+name = "dharitri-sc-price-aggregator"
+version = "0.66.3"
+authors = ["Dharitri <contact@dharitri.org>"]
+license = "GPL-3.0-only"
+readme = "README.md"
+repository = "https://github.com/DharitriCore/drt-rs-sdk"
+homepage = "https://www.dharitri.org/"
+documentation = "https://docs.dharitri.org/"
+description = "DharitrI Price aggregator Smart Contract"
+keywords = ["dharitri", "wasm", "webassembly", "blockchain", "contract"]
+categories = ["no-std", "wasm", "cryptography::cryptocurrencies"]
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies.dharitri-sc]
+version = "0.66.3"
+path = "../../../framework/base"
+
+[dependencies.dharitri-sc-modules]
+version = "0.66.3"
+path = "../../../contracts/modules"
+
+[dev-dependencies.dharitri-sc-scenario]
+version = "0.66.3"
+path = "../../../framework/scenario"
+
+[dev-dependencies]
+rand = { version = "0.10" }
+getrandom = { version = "0.4" }

@@ -1,0 +1,82 @@
+{
+    "steps": [
+        {
+            "step": "setState",
+            "accounts": {
+                "address:owner": {
+                    "nonce": "0",
+                    "balance": "0",
+                    "dcdt": {
+                        "str:TEST-123456": "1000",
+                        "str:TEST-654321": "2000"
+                    }
+                },
+                "address:a_user": {
+                    "nonce": "0",
+                    "balance": "0"
+                },
+                "sc:forwarder": {
+                    "nonce": "0",
+                    "balance": "0",
+                    "code": "drtsc:../forwarder-raw/output/forwarder-raw.drtsc.json"
+                }
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "1",
+            "tx": {
+                "from": "address:owner",
+                "to": "sc:forwarder",
+                "dcdtValue": [
+                    {
+                        "tokenIdentifier": "str:TEST-123456",
+                        "value": "1000"
+                    },
+                    {
+                        "tokenIdentifier": "str:TEST-654321",
+                        "value": "2000"
+                    }
+                ],
+                "function": "forward_direct_transfer",
+                "arguments": [
+                    "address:a_user"
+                ],
+                "gasLimit": "50,000,000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [],
+                "status": "0",
+                "logs": "*",
+                "gas": "*",
+                "refund": "*"
+            }
+        },
+        {
+            "step": "checkState",
+            "accounts": {
+                "address:owner": {
+                    "nonce": "1",
+                    "balance": "0"
+                },
+                "address:a_user": {
+                    "nonce": "*",
+                    "balance": "0",
+                    "dcdt": {
+                        "str:TEST-123456": "1000",
+                        "str:TEST-654321": "2000"
+                    },
+                    "storage": {},
+                    "code": ""
+                },
+                "sc:forwarder": {
+                    "nonce": "0",
+                    "balance": "0",
+                    "storage": {},
+                    "code": "drtsc:../forwarder-raw/output/forwarder-raw.drtsc.json"
+                }
+            }
+        }
+    ]
+}

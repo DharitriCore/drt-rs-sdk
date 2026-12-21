@@ -1,0 +1,21 @@
+chain_type = 'real'
+gateway_uri = 'https://gateway.battleofnodes.com'
+wrewa_address = 'drt1qqqqqqqqqqqqqpgqmuk0q2saj0mgutxm4teywre6dl8wqf58xamqslt4ud'
+pair_address = 'drt1qqqqqqqqqqqqqpgqeel2kumf0r8ffyhth7pqdujjat9nx0862jps4kkr77'
+wrewa_token_id = 'WREWA-bd4d79'
+usdc_token_id = 'USDC-c76f1f'
+
+# Optional: list of PEM file paths, one per wallet to use.
+# Relative paths are resolved from the workspace root.
+# If absent or empty, all operations are skipped with a warning.
+wallet_pem_paths = [
+    '../../../../../sdk/core/src/test_wallets/s0phie.pem',
+    '../../../../../sdk/core/src/test_wallets/s1mon.pem',
+    '../../../../../sdk/core/src/test_wallets/s2onja.pem',
+]
+
+contract_addresses = [
+    "drt1qqqqqqqqqqqqqpgqwlqhw27xz6j2cqh8w8v53l5fdulfu4rqqqqqshrr74",
+    "drt1qqqqqqqqqqqqqpgq62w4nut0gedtfysdgpajryeap0jptvthqqqshzuznz",
+    "drt1qqqqqqqqqqqqqpgqmsxxxae3df5eylg23rapr4r4j8kevqjdqqpqaft7ca",
+]

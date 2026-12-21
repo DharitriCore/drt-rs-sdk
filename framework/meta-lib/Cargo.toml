@@ -1,0 +1,38 @@
+[package]
+name = "dharitri-sc-meta-lib"
+version = "0.66.3"
+edition = "2024"
+
+authors = ["Dharitri <contact@dharitri.org>"]
+license = "GPL-3.0-only"
+readme = "README.md"
+repository = "https://github.com/DharitriCore/drt-rs-sdk"
+homepage = "https://www.dharitri.org/"
+documentation = "https://docs.dharitri.org/"
+description = "DharitrI smart contract meta-programming tools and build system"
+keywords = ["dharitri", "blockchain", "contract", "debug"]
+categories = ["cryptography::cryptocurrencies", "development-tools::debugging"]
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rustc_version = "0.4"
+toml = { version = "1.0", features = ["preserve_order"] }
+colored = "3.0"
+lazy_static = "1.4.0"
+convert_case = "0.11"
+hex = "0.4"
+wasmparser = "0.249"
+wasmprinter = "0.249"
+semver = "1.0.20"
+wat = "1.217.0"
+
+[dependencies.dharitri-sc]
+version = "=0.66.3"
+path = "../base"
+features = ["alloc", "num-bigint", "std"]
+
+[dependencies.dharitri-chain-scenario-format]
+version = "0.26.1"
+path = "../../sdk/scenario-format"

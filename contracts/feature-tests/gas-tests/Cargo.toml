@@ -1,0 +1,31 @@
+[package]
+name = "gas_tests"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/gas_tests.rs"
+
+[dependencies.dharitri-sc]
+version = "0.66.3"
+path = "../../../framework/base"
+
+[dev-dependencies.dharitri-sc-scenario]
+version = "0.66.3"
+path = "../../../framework/scenario"
+
+[dependencies.dharitri-chain-vm-wasmer-prod]
+path = "../../../chain/wasmer-prod"
+optional = true
+
+[features]
+wasmer-prod = ["dharitri-chain-vm-wasmer-prod"]
+wasmer-experimental = ["dharitri-sc-scenario/wasmer-experimental"]
+
+[workspace]
+members = ["."]
+
+[patch.crates-io]
+dharitri-vm-executor = { git = "https://github.com/ShanmugavardhanK/drt-rs-vm-executor", rev = "eee58db6244f0afd4fb120d1b519ed28420a9c1f" }
+

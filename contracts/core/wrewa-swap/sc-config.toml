@@ -1,0 +1,5 @@
+[[proxy]]
+path = "../../examples/multisig/interact/src/wrewa_proxy.rs"
+
+[[proxy]]
+path = "../../feature-tests/composability/forwarder-blind/dex-interactor/src/proxies/wrewa_proxy.rs"

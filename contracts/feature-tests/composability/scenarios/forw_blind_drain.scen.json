@@ -1,0 +1,131 @@
+{
+    "name": "Owner drains all funds (REWA, DCDT, NFT) from forwarder blind",
+    "steps": [
+        {
+            "step": "setState",
+            "accounts": {
+                "address:owner": {
+                    "nonce": "0",
+                    "balance": "0"
+                },
+                "sc:forwarder": {
+                    "nonce": "0",
+                    "balance": "1000",
+                    "dcdt": {
+                        "str:TEST-123456": "1000",
+                        "str:NFT-123456": {
+                            "instances": [
+                                {
+                                    "nonce": "1",
+                                    "balance": "5"
+                                }
+                            ]
+                        }
+                    },
+                    "owner": "address:owner",
+                    "code": "drtsc:../forwarder-blind/output/forwarder-blind.drtsc.json"
+                }
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "drain REWA",
+            "tx": {
+                "from": "address:owner",
+                "to": "sc:forwarder",
+                "function": "drain",
+                "arguments": [
+                    "str:REWA-000000",
+                    "0"
+                ],
+                "gasLimit": "10,000,000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [],
+                "status": "0",
+                "gas": "*",
+                "refund": "*"
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "drain DCDT",
+            "tx": {
+                "from": "address:owner",
+                "to": "sc:forwarder",
+                "function": "drain",
+                "arguments": [
+                    "str:TEST-123456",
+                    "0"
+                ],
+                "gasLimit": "10,000,000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [],
+                "status": "0",
+                "gas": "*",
+                "refund": "*"
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "drain NFT",
+            "tx": {
+                "from": "address:owner",
+                "to": "sc:forwarder",
+                "function": "drain",
+                "arguments": [
+                    "str:NFT-123456",
+                    "1"
+                ],
+                "gasLimit": "10,000,000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [],
+                "status": "0",
+                "gas": "*",
+                "refund": "*"
+            }
+        },
+        {
+            "step": "checkState",
+            "accounts": {
+                "address:owner": {
+                    "nonce": "*",
+                    "balance": "1000",
+                    "dcdt": {
+                        "str:TEST-123456": "1000",
+                        "str:NFT-123456": {
+                            "instances": [
+                                {
+                                    "nonce": "1",
+                                    "balance": "5"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "sc:forwarder": {
+                    "nonce": "0",
+                    "balance": "0",
+                    "dcdt": {
+                        "str:TEST-123456": "0",
+                        "str:NFT-123456": {
+                            "instances": [
+                                {
+                                    "nonce": "1",
+                                    "balance": "0"
+                                }
+                            ]
+                        }
+                    },
+                    "storage": {},
+                    "code": "drtsc:../forwarder-blind/output/forwarder-blind.drtsc.json"
+                }
+            }
+        }
+    ]
+}

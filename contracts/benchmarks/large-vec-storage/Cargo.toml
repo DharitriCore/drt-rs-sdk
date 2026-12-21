@@ -1,0 +1,20 @@
+[package]
+name = "large-vec-storage"
+version = "0.0.0"
+authors = ["Dharitri <contact@dharitri.org>"]
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/large_vec_storage.rs"
+
+[features]
+managed-buffer-preload = ["dharitri-sc/managed-buffer-preload"]
+
+[dependencies.dharitri-sc]
+version = "0.66.3"
+path = "../../../framework/base"
+
+[dev-dependencies.dharitri-sc-scenario]
+version = "0.66.3"
+path = "../../../framework/scenario"

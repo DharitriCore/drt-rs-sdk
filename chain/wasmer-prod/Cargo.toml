@@ -1,0 +1,39 @@
+[package]
+name = "dharitri-chain-vm-wasmer-prod"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+description = "DharitrI VM adapter for the Wasmer Production executor"
+
+[lib]
+path = "src/wasmer_prod.rs"
+
+[dependencies]
+home = "=0.5.1" # downgrading, >= 0.5.2 requires rustc 1.88
+
+[dependencies.dharitri-chain-core]
+version = "=0.23.1"
+path = "../core"
+
+
+[dependencies.dharitri-chain-vm]
+version = "=0.23.1"
+path = "../vm"
+
+[dependencies.dharitri-vm-executor]
+version = "=0.5.1"
+git = "https://github.com/ShanmugavardhanK/drt-rs-vm-executor"
+rev = "eee58db6244f0afd4fb120d1b519ed28420a9c1f"
+
+[dependencies.dharitri-vm-executor-wasmer]
+version = "=0.5.1"
+default-features = false
+git = "https://github.com/ShanmugavardhanK/drt-rs-vm-executor"
+rev = "eee58db6244f0afd4fb120d1b519ed28420a9c1f"
+
+[workspace]
+members = ["."]
+
+[patch.crates-io]
+dharitri-vm-executor = { git = "https://github.com/DharitriCore/drt-rs-vm-executor", branch = "drt/drwa/dharitri-wasmer" }

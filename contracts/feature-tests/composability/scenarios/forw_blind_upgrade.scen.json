@@ -1,0 +1,84 @@
+{
+    "name": "Upgrade vault SC via forwarder blind",
+    "steps": [
+        {
+            "step": "setState",
+            "accounts": {
+                "address:a_user": {},
+                "sc:forwarder": {
+                    "code": "drtsc:../forwarder-blind/output/forwarder-blind.drtsc.json"
+                },
+                "sc:reference": {
+                    "code": "drtsc:../vault/output/vault-upgrade.drtsc.json"
+                },
+                "sc:child": {
+                    "code": "drtsc:../vault/output/vault.drtsc.json",
+                    "owner": "sc:forwarder"
+                }
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "blindUpgradeFromSource",
+            "tx": {
+                "from": "address:a_user",
+                "to": "sc:forwarder",
+                "function": "blindUpgradeFromSource",
+                "arguments": [
+                    "sc:child",
+                    "sc:reference",
+                    "0x0102"
+                ],
+                "gasLimit": "500,000,000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": "*",
+                "status": ""
+            }
+        },
+        {
+            "step": "checkState",
+            "accounts": {
+                "sc:child": {
+                    "code": "drtsc:../vault/output/vault-upgrade.drtsc.json",
+                    "codeMetadata": "0x0102"
+                },
+                "+": ""
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "blind_upgrade back to vault",
+            "tx": {
+                "from": "address:a_user",
+                "to": "sc:forwarder",
+                "function": "blindUpgrade",
+                "arguments": [
+                    "sc:child",
+                    "drtsc:../vault/output/vault.drtsc.json",
+                    "0x0102",
+                    "str:upgrade-init-arg"
+                ],
+                "gasLimit": "500,000,000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [
+                    "str:upgraded",
+                    "str:upgrade-init-arg"
+                ]
+            }
+        },
+        {
+            "step": "checkState",
+            "accounts": {
+                "sc:child": {
+                    "code": "drtsc:../vault/output/vault.drtsc.json",
+                    "codeMetadata": "0x0102"
+                },
+                "+": ""
+            }
+        }
+    ]
+}

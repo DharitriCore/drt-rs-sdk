@@ -1,0 +1,29 @@
+[package]
+name = "dharitri-sc-wrewa-swap"
+version = "0.66.3"
+
+authors = ["Dharitri <contact@dharitri.org>"]
+license = "GPL-3.0-only"
+readme = "README.md"
+repository = "https://github.com/DharitriCore/drt-rs-sdk"
+homepage = "https://www.dharitri.org/"
+documentation = "https://docs.dharitri.org/"
+description = "DharitrI Wrapped REWA Smart Contract"
+keywords = ["dharitri", "wasm", "webassembly", "blockchain", "contract"]
+categories = ["no-std", "wasm", "cryptography::cryptocurrencies"]
+edition = "2024"
+
+[lib]
+path = "src/wrewa.rs"
+
+[dependencies.dharitri-sc]
+version = "0.66.3"
+path = "../../../framework/base"
+
+[dependencies.dharitri-sc-modules]
+version = "0.66.3"
+path = "../../../contracts/modules"
+
+[dev-dependencies.dharitri-sc-scenario]
+version = "0.66.3"
+path = "../../../framework/scenario"

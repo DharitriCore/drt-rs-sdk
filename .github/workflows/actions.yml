@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - drt/drwa/v0.66.3
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  pull-requests: write
+
+jobs:
+  rust-tests-min:
+    name: Rust Tests (rustc 1.85)
+    uses: DharitriCore/drt-sc-actions/.github/workflows/rust-tests.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.85
+      runs-on: ubuntu-latest
+
+  rust-tests-max:
+    name: Rust Tests (rustc 1.96)
+    uses: DharitriCore/drt-sc-actions/.github/workflows/rust-tests.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.96
+      runs-on: ubuntu-latest
+
+  framework-feature-tests:
+    name: Framework Tests (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    # a static buffer deadlock would otherwise hang until the default 6h job timeout
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: feat:managed-buffer-preload
+            features: dharitri-sc/managed-buffer-preload
+          - name: feat:managed-buffer-builder-cached
+            features: dharitri-sc/managed-buffer-builder-cached
+          - name: feat:managed-buffer-preload+managed-buffer-builder-cached
+            features: dharitri-sc/managed-buffer-preload,dharitri-sc/managed-buffer-builder-cached
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: 1.96
+      - name: Run framework scenario tests with the features enabled
+        run: cargo test -p dharitri-sc-scenario --features ${{ matrix.features }}
+
+  setup:
+    name: Setup Environment
+    uses: DharitriCore/drt-sc-actions/.github/workflows/setup.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.96
+      runs-on: ubuntu-latest
+      rust-target: wasm32v1-none
+      path-to-sc-meta: framework/meta
+      drt-go-scenario-version: v5.1.0
+      wasm-opt-version: 125
+
+  build-contracts:
+    name: Build Contracts
+    needs: setup
+    uses: DharitriCore/drt-sc-actions/.github/workflows/build-contracts.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.96
+      runs-on: ubuntu-latest
+      rust-target: wasm32v1-none
+
+  wasm-tests:
+    name: Wasm Tests
+    needs: build-contracts
+    uses: DharitriCore/drt-sc-actions/.github/workflows/wasm-tests.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.96
+      runs-on: ubuntu-latest
+
+  generate-report:
+    name: Generate Report
+    needs: build-contracts
+    uses: DharitriCore/drt-sc-actions/.github/workflows/report.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.96
+      runs-on: ubuntu-latest
+
+  test-coverage:
+    name: Test Coverage
+    if: false  # Temporarily disabled
+    needs: setup
+    uses: DharitriCore/drt-sc-actions/.github/workflows/coverage.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.96
+      runs-on: ubuntu-latest
+      coverage-args: "--ignore-filename-regex='meta/src' --ignore-filename-regex='wasm-adapter' --ignore-filename-regex='benchmarks/' --ignore-filename-regex='tests/' --output ./coverage.md"
+
+  proxy-compare:
+    name: Proxy Compare
+    needs: setup
+    uses: DharitriCore/drt-sc-actions/.github/workflows/proxy-compare.yml@cced011711618c8e14836305bd169bff01a331fe
+    with:
+      rust-toolchain: 1.96
+      runs-on: ubuntu-latest
+
+  clippy-check:
+    name: Clippy linter check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: 1.96
+          components: clippy
+      - uses: giraffate/clippy-action@v1
+        env:
+          RUSTFLAGS: ""
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          clippy_flags: "--all-targets --all-features"
+
+  formatting:
+    name: cargo fmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Ensure rustfmt is installed and setup problem matcher
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          components: rustfmt
+      - name: Rustfmt Check
+        uses: actions-rust-lang/rustfmt@v1
+
