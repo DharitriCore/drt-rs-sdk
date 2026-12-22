@@ -266,7 +266,7 @@ fn forw_raw_transf_exec_fallible_rewa_accept_go() {
 }
 
 #[test]
-#[ignore = "temporary: too few logs in drt-go-chain-vm"]
+#[ignore = "temporary: MultiDCDTNFTTransfer log rolled back on failed ExecuteOnDestContext in drt-go-chain-vm"]
 fn forw_raw_transf_exec_fallible_rewa_reject_go() {
     world().run("scenarios/forw_raw_transf_exec_fallible_rewa_reject.scen.json");
 }
@@ -287,7 +287,7 @@ fn forw_raw_transf_exec_fallible_multi_rewa_accept_go() {
 }
 
 #[test]
-#[ignore = "temporary: too few logs in drt-go-chain-vm"]
+#[ignore = "temporary: MultiDCDTNFTTransfer log rolled back on failed ExecuteOnDestContext in drt-go-chain-vm"]
 fn forw_raw_transf_exec_fallible_multi_rewa_reject_go() {
     world().run("scenarios/forw_raw_transf_exec_fallible_multi_rewa_reject.scen.json");
 }
@@ -298,7 +298,7 @@ fn forw_raw_transf_exec_fallible_multi_dcdt_accept_go() {
 }
 
 #[test]
-#[ignore = "temporary: too few logs in drt-go-chain-vm"]
+#[ignore = "temporary: MultiDCDTNFTTransfer log rolled back on failed ExecuteOnDestContext in drt-go-chain-vm"]
 fn forw_raw_transf_exec_fallible_multi_dcdt_reject_go() {
     world().run("scenarios/forw_raw_transf_exec_fallible_multi_dcdt_reject.scen.json");
 }
@@ -385,7 +385,7 @@ fn forwarder_call_async_reject_rewa_go() {
 }
 
 #[test]
-#[ignore = "temporary: too few logs in drt-go-chain-vm"]
+#[ignore = "temporary: MultiDCDTNFTTransfer log rolled back on failed ExecuteOnDestContext in drt-go-chain-vm"]
 fn forwarder_call_async_reject_dcdt_go() {
     world().run("scenarios/forwarder_call_async_reject_dcdt.scen.json");
 }
@@ -446,7 +446,7 @@ fn forwarder_call_sync_fallible_multi_transfer_rewa_accept_go() {
 }
 
 #[test]
-#[ignore = "temporary: too few logs in drt-go-chain-vm"]
+#[ignore = "temporary: MultiDCDTNFTTransfer log rolled back on failed ExecuteOnDestContext in drt-go-chain-vm"]
 fn forwarder_call_sync_fallible_multi_transfer_rewa_reject_go() {
     world().run("scenarios/forwarder_call_sync_fallible_multi_transfer_rewa_reject.scen.json");
 }
@@ -709,7 +709,7 @@ fn promises_multi_transfer_go() {
 }
 
 #[test]
-#[ignore = "temporary: too few logs in drt-go-chain-vm"]
+#[ignore = "temporary: MultiDCDTNFTTransfer log rolled back on failed ExecuteOnDestContext in drt-go-chain-vm"]
 fn promises_multi_transfer_err_go() {
     world().run("scenarios/promises_multi_transfer_err.scen.json");
 }
